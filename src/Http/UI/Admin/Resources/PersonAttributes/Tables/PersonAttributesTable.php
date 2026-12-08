@@ -14,12 +14,10 @@ class PersonAttributesTable
     public static function configure(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(function (Builder $query) {
-                return $query->select(['key', 'value'])
-                    ->selectRaw('MIN(id) as id')
-                    ->selectRaw('COUNT(*) as count')
-                    ->groupBy('key', 'value');
-            })
+            ->modifyQueryUsing(fn (Builder $query) => $query->select(['key', 'value'])
+                ->selectRaw('MIN(id) as id')
+                ->selectRaw('COUNT(*) as count')
+                ->groupBy('key', 'value'))
             ->groups([Group::make('key')->collapsible()])
             ->collapsedGroupsByDefault()
             ->defaultGroup('key')

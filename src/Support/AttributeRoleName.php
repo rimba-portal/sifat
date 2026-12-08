@@ -9,7 +9,7 @@ use Illuminate\Support\Str;
 
 final class AttributeRoleName
 {
-    public const DELIMITER = '◇';
+    public const string DELIMITER = '◇';
 
     public static function make(
         Model|string $model,
